@@ -25,7 +25,7 @@ impl TestSigner {
 }
 
 impl Signer for TestSigner {
-    fn bls_sign(&self, message: &[u8]) -> Option<Signature> {
+    fn sign_attestation_message(&self, message: &[u8]) -> Option<Signature> {
         Some(Signature::new(message, &self.keypair.sk))
     }
 }
